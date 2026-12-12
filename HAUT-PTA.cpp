@@ -1,17 +1,9 @@
 ﻿#include <iostream>
-#include <vector>
-#include <iomanip>
-#include <cmath>
 
 using namespace std;
 
-double calculateDistance(const vector<double>& calculateVector) {
-	double Distance = 0;
-
-	Distance = sqrt(  pow( (calculateVector.at(2) - calculateVector.at(0) ) , 2 ) 
-					+ pow( (calculateVector.at(3) - calculateVector.at(1) ) , 2) );
-
-	return Distance ;
+bool isOdd(int aNum) {
+	return aNum % 2 != 0;
 }
 
 int main() {
@@ -22,27 +14,31 @@ int main() {
 	cin >> mainLoop;
 
 	for (int Loop = 0;Loop < mainLoop;++Loop) {
+		int calculateLoop = 0, endOutput = 1;
+		cin >> calculateLoop;
 
-		vector<double>calculateVector(4);
+		for (int cLoop = 0;cLoop < calculateLoop;++cLoop) {
+			int temp = 0;
+			cin >> temp;
 
-		for (int cLoop = 0;cLoop < 4;++cLoop) cin >> calculateVector.at(cLoop);
+			if (isOdd(temp)) endOutput *= temp;
+		}
 
-		cout << fixed << setprecision(2) << calculateDistance(calculateVector) ;
+		cout << endOutput;
 		if (Loop != mainLoop - 1) cout << endl;
 
-		vector<double>().swap(calculateVector);
 	}
 
 	return 0;
 }
 
 /*
-入两点坐标(x1,y1),(x2,y2）,计算并输出两点间的距离。
+给你n个整数，求他们中所有奇数的乘积
 
 输入格式:
-先输入一个T代表有T组输入数据。
-每组由4个实数组成，分别表示x1,y1,x2,y2​,数据之间用空格隔开。
+先输入一个T代表有T组输入数据。每组输入数据占一行。
+每行的第一个数为n，表示本组数据一共有n个，接着是n个整数，你可以假设每组数据必定至少存在一个奇数。
 
 输出格式:
-对于每组输入数据，输出一行，结果保留两位小数。
+输出每组数中的所有奇数的乘积，对于测试实例，输出一行。
 */
