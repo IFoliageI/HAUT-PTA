@@ -1,52 +1,50 @@
 ﻿#include <iostream>
-#include <string>
-#include <cmath>
-
-constexpr int TARGET = 7;
+#include <vector>
 
 using namespace std;
 
-bool isContainTARGET(int Num) {
-	if (Num == 0 && TARGET == 0) return true;
-	
-	Num = abs(Num);
-	
-	while (Num > 0) {
-		if (Num % 10 == TARGET) return true;
-		Num /= 10;
-	}
-
-	return false;
-}
+struct Output
+{
+	int positiveNumCount = 0;
+	int negativeNumCount = 0;
+	int zeroCount = 0;
+};
 
 int main() {
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
 
-	int mainLoop = 0;
-	cin >> mainLoop;
+	int firstNum = 0;
+	bool isFirst = true;
 
-	for (int Loop = 0;Loop < mainLoop;++Loop) {
-		int calculateLoop = 0, endOutput = 0;
-		cin >> calculateLoop;
+	while (cin >> firstNum && firstNum != 0) {
 
-		for (int cLoop = 1;cLoop <= calculateLoop;++cLoop) 
-			if (cLoop % 7 == 0 || isContainTARGET(cLoop) ) cout << cLoop << " ";
+		vector<double>calculateVector(firstNum);
+		Output endOut;
 
-		if (Loop != mainLoop - 1) cout << endl;
+		for (double& temp : calculateVector) cin >> temp;
+
+		for (const double& temp : calculateVector)
+			if (temp > 0) endOut.positiveNumCount += 1;
+			else if (temp == 0) endOut.zeroCount += 1;
+			else if (temp < 0) endOut.negativeNumCount += 1;
+
+		if (!isFirst) cout << endl;
+		isFirst = false;
+
+		cout << endOut.negativeNumCount << " " << endOut.zeroCount << " " << endOut.positiveNumCount;
+
+		vector<double>().swap(calculateVector);
 	}
-
 	return 0;
 }
 
 /*
-输出7和7的倍数，还有包含7的数字例如（17，27，37...70，71，72，73...）
+统计给定的n个数中，负数、零和正数的个数
 
 输入格式:
-首先输入一个整数t，表示有t组数据。
-然后有t行，每行一个整数N。(N不大于30000)
+输入数据有多组，每组占一行，每行的第一个数是整数n（n<100），表示需要统计的数值的个数，然后是n个实数；如果n=0，则表示输入结束，该行不做处理。
 
 输出格式:
-对于每组数据 ，输出从小到大排列的不大于N的与7有关的数字。
-每组数据占一行，每个数字后面有一个空格；如果没有输出空行。
+对于每组输入数据，输出一行a,b和c，分别表示给定的数据中负数、零和正数的个数。
 */
