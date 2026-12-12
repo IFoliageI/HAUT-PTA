@@ -1,40 +1,34 @@
-﻿#include <cctype> 
-#include <iostream>
-#include <string>
+﻿#include <iostream>
 
 using namespace std;
-
-char charEncrypt(char oriChar, int Offset) {
-
-	char cipherChar = ' ';
-
-	if (islower(oriChar) && oriChar + Offset <= 122) { cipherChar = (char)(oriChar + Offset); return cipherChar; }
-	else if (isupper(oriChar) && oriChar + Offset <= 90) { cipherChar = (char)(oriChar + Offset); return cipherChar; }
-	else if (islower(oriChar) && oriChar + Offset > 122) { Offset -= (123 - oriChar); oriChar = 'a'; return charEncrypt(oriChar, Offset); }
-	else if (isupper(oriChar) && oriChar + Offset > 90) { Offset -= (91 - oriChar); oriChar = 'A'; return charEncrypt(oriChar, Offset); }
-	else { cipherChar = oriChar; return cipherChar; }
-
-}
 
 int main() {
 
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
 
-	int Input = 0, Offset = 0;
-	string oriText, cipherText;
+	int input = 0;
 
-	cin >> Input;
-	cin.ignore();
-	getline(cin, oriText);
+	cin >> input;
 
-	Offset = Input % 26;
+	for (int cycle = 0;cycle < input;++cycle)
+	{
+		int mid[2]{};
 
-	for (size_t Cycle = 0;Cycle < oriText.size();++Cycle) {
-		cipherText.push_back(charEncrypt(oriText.at(Cycle), Offset));
+		cin >> mid[0] >> mid[1];
+		cout << mid[0] + mid[1];
+
+		if (cycle != input - 1) cout << endl;
 	}
-
-	cout << cipherText;
 
 	return 0;
 }
+
+/*
+输入格式:
+ 输入第1行为一个整数n(1≤n≤10)，代表测试的组数。
+下面有n组测试数据，每组1行，为2个整数，为A, B。
+
+输出格式:
+对每行输入，输出A+B的值，单独占一行。
+*/
