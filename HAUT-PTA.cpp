@@ -1,9 +1,23 @@
 ﻿#include <iostream>
 #include <string>
+#include <cmath>
 
-constexpr char TARGET = '7';
+constexpr int TARGET = 7;
 
 using namespace std;
+
+bool isContainTARGET(int Num) {
+	if (Num == 0 && TARGET == 0) return true;
+	
+	Num = abs(Num);
+	
+	while (Num > 0) {
+		if (Num % 10 == TARGET) return true;
+		Num /= 10;
+	}
+
+	return false;
+}
 
 int main() {
 	ios::sync_with_stdio(false);
@@ -16,15 +30,8 @@ int main() {
 		int calculateLoop = 0, endOutput = 0;
 		cin >> calculateLoop;
 
-		for (int cLoop = 1;cLoop <= calculateLoop;++cLoop) {
-			bool isContainTARGET = false;
-			string midChar = to_string(cLoop);
-
-			if (midChar.find(TARGET) != string::npos) isContainTARGET = true;
-			else isContainTARGET = false;
-
-			if (cLoop % 7 == 0 || isContainTARGET) cout << cLoop << " ";
-		}
+		for (int cLoop = 1;cLoop <= calculateLoop;++cLoop) 
+			if (cLoop % 7 == 0 || isContainTARGET(cLoop) ) cout << cLoop << " ";
 
 		if (Loop != mainLoop - 1) cout << endl;
 	}
