@@ -1,5 +1,4 @@
 ﻿#include <iostream>
-#include <vector>
 
 using namespace std;
 
@@ -18,23 +17,20 @@ int main() {
 	bool isFirst = true;
 
 	while (cin >> firstNum && firstNum != 0) {
-
-		vector<double>calculateVector(firstNum);
 		Output endOut;
 
-		for (double& temp : calculateVector) cin >> temp;
+		for (int Loop = 0; Loop < firstNum; ++Loop) {
+			double temp = 0;
+			cin >> temp;
 
-		for (const double& temp : calculateVector)
 			if (temp > 0) endOut.positiveNumCount += 1;
 			else if (temp == 0) endOut.zeroCount += 1;
-			else if (temp < 0) endOut.negativeNumCount += 1;
-
+			else endOut.negativeNumCount += 1;
+		}
 		if (!isFirst) cout << endl;
 		isFirst = false;
 
 		cout << endOut.negativeNumCount << " " << endOut.zeroCount << " " << endOut.positiveNumCount;
-
-		vector<double>().swap(calculateVector);
 	}
 	return 0;
 }
