@@ -1,46 +1,48 @@
 ﻿#include <iostream>
+#include <vector>
+#include <iomanip>
+#include <cmath>
 
 using namespace std;
 
-struct Output
-{
-	int positiveNumCount = 0;
-	int negativeNumCount = 0;
-	int zeroCount = 0;
-};
+double calculateDistance(const vector<double>& calculateVector) {
+	double Distance = 0;
+
+	Distance = sqrt(  pow( (calculateVector.at(2) - calculateVector.at(0) ) , 2 ) 
+					+ pow( (calculateVector.at(3) - calculateVector.at(1) ) , 2) );
+
+	return Distance ;
+}
 
 int main() {
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
 
-	int firstNum = 0;
-	bool isFirst = true;
+	int mainLoop = 0;
+	cin >> mainLoop;
 
-	while (cin >> firstNum && firstNum != 0) {
-		Output endOut;
+	for (int Loop = 0;Loop < mainLoop;++Loop) {
 
-		for (int Loop = 0; Loop < firstNum; ++Loop) {
-			double temp = 0;
-			cin >> temp;
+		vector<double>calculateVector(4);
 
-			if (temp > 0) endOut.positiveNumCount += 1;
-			else if (temp == 0) endOut.zeroCount += 1;
-			else endOut.negativeNumCount += 1;
-		}
-		if (!isFirst) cout << endl;
-		isFirst = false;
+		for (int cLoop = 0;cLoop < 4;++cLoop) cin >> calculateVector.at(cLoop);
 
-		cout << endOut.negativeNumCount << " " << endOut.zeroCount << " " << endOut.positiveNumCount;
+		cout << fixed << setprecision(2) << calculateDistance(calculateVector) ;
+		if (Loop != mainLoop - 1) cout << endl;
+
+		vector<double>().swap(calculateVector);
 	}
+
 	return 0;
 }
 
 /*
-统计给定的n个数中，负数、零和正数的个数
+入两点坐标(x1,y1),(x2,y2）,计算并输出两点间的距离。
 
 输入格式:
-输入数据有多组，每组占一行，每行的第一个数是整数n（n<100），表示需要统计的数值的个数，然后是n个实数；如果n=0，则表示输入结束，该行不做处理。
+先输入一个T代表有T组输入数据。
+每组由4个实数组成，分别表示x1,y1,x2,y2​,数据之间用空格隔开。
 
 输出格式:
-对于每组输入数据，输出一行a,b和c，分别表示给定的数据中负数、零和正数的个数。
+对于每组输入数据，输出一行，结果保留两位小数。
 */
