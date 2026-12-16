@@ -1,5 +1,4 @@
-﻿#include <algorithm>
-#include <iostream>
+﻿#include <iostream>
 #include <string>
 
 using namespace std;
@@ -12,17 +11,15 @@ int main() {
 	cin >> loop;
 
 	for (int Cycle = 0; Cycle < loop; ++Cycle) {
-		string charGroup;
-		cin >> charGroup;
+		unsigned long long longID;
+		cin >> longID;
 
-		sort(charGroup.begin(), charGroup.end());
+		string charID = to_string(longID);
+		string year = charID.substr(6,4);
+		string month = charID.substr(10,2);
+		string day = charID.substr(12,2);
 
-		bool isFirst = true;
-		for (char Cycle : charGroup) {
-			if (!isFirst) cout << ' ';
-			cout << Cycle;
-			isFirst = false;
-		}
+		cout << year << "-" << month << "-" << day;
 
 		if (Cycle != loop - 1) cout << endl;
 	}
@@ -31,12 +28,11 @@ int main() {
 }
 
 /*
-输入三个字符后，按各字符的ASCII码从小到大的顺序输出这三个字符。
+输入某人的18位身份证号，输出其出生日期。
 
 输入格式:
-先输入一个T，代表有T组输入数据。
-每组占一行，有三个字符组成，之间无空格。
+多实例测试。首先输入一个整数n，表示测试实例的个数，然后是n行，每行是一个18位身份证号。
 
 输出格式:
-对于每组输入数据，输出一行，字符中间用一个空格分开。
+对于输入的每个身份证号，输出一行，即其对应的出生日期，输出格式为：yyyy-mm-dd。
 */
