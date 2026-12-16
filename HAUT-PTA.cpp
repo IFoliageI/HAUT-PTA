@@ -11,28 +11,26 @@ int main() {
 	cin >> loop;
 
 	for (int Cycle = 0; Cycle < loop; ++Cycle) {
-		unsigned long long longID;
-		cin >> longID;
+		unsigned long long intTEL;
+		cin >> intTEL;
 
-		string charID = to_string(longID);
-		string year = charID.substr(6,4);
-		string month = charID.substr(10,2);
-		string day = charID.substr(12,2);
+		string strTEL = to_string(intTEL);
+		string shortTEL = strTEL.substr(6, 5);
 
-		cout << year << "-" << month << "-" << day;
+		cout << "6" << shortTEL;
 
 		if (Cycle != loop - 1) cout << endl;
 	}
-
 	return 0;
 }
 
 /*
-输入某人的18位身份证号，输出其出生日期。
+大家都知道，手机号是一个11位长的数字串，同时，作为学生，还可以申请加入校园网，如果加入成功，你将另外拥有一个短号。假设所有的短号都是是 6+手机号的后5位，比如号码为13512345678的手机，对应的短号就是645678。
+现在，如果给你一个11位长的手机号码，你能找出对应的短号吗？
 
 输入格式:
-多实例测试。首先输入一个整数n，表示测试实例的个数，然后是n行，每行是一个18位身份证号。
+输入数据的第一行是一个N(N <= 200)，表示有N组输入数据，接下来的N行每一行为一个11位的手机号码。
 
 输出格式:
-对于输入的每个身份证号，输出一行，即其对应的出生日期，输出格式为：yyyy-mm-dd。
+输出应包括N行，每行包括一个对应的短号，输出应与输入的顺序一致。
 */
