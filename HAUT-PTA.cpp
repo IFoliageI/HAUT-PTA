@@ -1,44 +1,42 @@
-﻿#include <iostream>
+﻿#include <algorithm>
+#include <iostream>
+#include <string>
 
 using namespace std;
-
-bool isOdd(int aNum) {
-	return aNum % 2 != 0;
-}
 
 int main() {
 	ios::sync_with_stdio(false);
 	cin.tie(nullptr);
 
-	int mainLoop = 0;
-	cin >> mainLoop;
+	int loop = 0;
+	cin >> loop;
 
-	for (int Loop = 0;Loop < mainLoop;++Loop) {
-		int calculateLoop = 0, endOutput = 1;
-		cin >> calculateLoop;
+	for (int Cycle = 0; Cycle < loop; ++Cycle) {
+		string charGroup;
+		cin >> charGroup;
 
-		for (int cLoop = 0;cLoop < calculateLoop;++cLoop) {
-			int temp = 0;
-			cin >> temp;
+		sort(charGroup.begin(), charGroup.end());
 
-			if (isOdd(temp)) endOutput *= temp;
+		bool isFirst = true;
+		for (char Cycle : charGroup) {
+			if (!isFirst) cout << ' ';
+			cout << Cycle;
+			isFirst = false;
 		}
 
-		cout << endOutput;
-		if (Loop != mainLoop - 1) cout << endl;
-
+		if (Cycle != loop - 1) cout << endl;
 	}
 
 	return 0;
 }
 
 /*
-给你n个整数，求他们中所有奇数的乘积
+输入三个字符后，按各字符的ASCII码从小到大的顺序输出这三个字符。
 
 输入格式:
-先输入一个T代表有T组输入数据。每组输入数据占一行。
-每行的第一个数为n，表示本组数据一共有n个，接着是n个整数，你可以假设每组数据必定至少存在一个奇数。
+先输入一个T，代表有T组输入数据。
+每组占一行，有三个字符组成，之间无空格。
 
 输出格式:
-输出每组数中的所有奇数的乘积，对于测试实例，输出一行。
+对于每组输入数据，输出一行，字符中间用一个空格分开。
 */
