@@ -1,31 +1,29 @@
 ﻿#include <iostream>
-#include <vector>
 
 using namespace std;
 
 int main() {
-	int input = 0;
-	cin >> input;
+	ios::sync_with_stdio(false);
+	cin.tie(nullptr);
 
-	vector<int> digits = { 1 };
+	int loop = 0;
+	int input[2]{};
+	cin >> loop;
 
-	for (int i = 2; i <= input; ++i) {
-		int carry = 0;
+	for (int Cycle = 0; Cycle < loop; ++Cycle) {
+		cin >> input[0] >> input[1];
+		
+		int ans = 1;
+		input[0] %= 1000;
 
-		for (int& d : digits) {
-			int prod = d * i + carry;
-			d = prod % 10;
-			carry = prod / 10;
+		for (int Cycle = 0; Cycle < input[1]; ++Cycle) {
+			ans = (ans * input[0]) % 1000;
 		}
+		
+		cout << ans;
 
-		while (carry > 0) {
-			digits.push_back(carry % 10);
-			carry /= 10;
-		}
-
+		if (Cycle != loop - 1) cout << endl;
 	}
-	cout << digits.back();
-	
 	return 0;
 }
 
