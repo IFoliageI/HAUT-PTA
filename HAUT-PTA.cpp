@@ -1,5 +1,5 @@
-﻿#include <cmath>
-#include <iostream>
+﻿#include <iostream>
+#include <vector>
 
 using namespace std;
 
@@ -7,15 +7,25 @@ int main() {
 	int input = 0;
 	cin >> input;
 
-	long double sum = 0;
-	for (int i = 1; i <= input; ++i) {
-		sum += log10((long double)i);
+	vector<int> digits = { 1 };
+
+	for (int i = 2; i <= input; ++i) {
+		int carry = 0;
+
+		for (int& d : digits) {
+			int prod = d * i + carry;
+			d = prod % 10;
+			carry = prod / 10;
+		}
+
+		while (carry > 0) {
+			digits.push_back(carry % 10);
+			carry /= 10;
+		}
+
 	}
-
-	long double frac = sum - floor(sum);
-	int highest = (int)pow(10.0L, frac);
-	cout << highest;
-
+	cout << digits.back();
+	
 	return 0;
 }
 
